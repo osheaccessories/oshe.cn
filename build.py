@@ -32,7 +32,16 @@ def nav_html(cur):
     out = []
     for name, href in NAV:
         cls = ' class="on"' if href == cur or (cur != "/" and href != "/" and cur.startswith(href)) else ""
-        out.append(f'<a{cls} href="{href}">{name}</a>')
+        if href == "/samples/":
+            out.append(
+                f'<div class="nav-drop"><a{cls} href="{href}">{name}</a>'
+                f'<div class="nav-sub">'
+                f'<a href="/samples/hardware/">不锈钢五金</a>'
+                f'<a href="/samples/zipper/">不锈钢拉链</a>'
+                f'<a href="/samples/utensil/">不锈钢器具</a>'
+                f'</div></div>')
+        else:
+            out.append(f'<a{cls} href="{href}">{name}</a>')
     return "\n".join(out)
 
 def page(fname, title, desc, body, cur, h1=None, sub=None, crumb=None, breadcrumb=True):
@@ -236,7 +245,7 @@ index_body = f'''
       <p>不锈钢五金、不锈钢拉链、不锈钢器具，均支持按图纸或样品定制。点击卡片进入对应的样品展示板块。</p>
     </div>
     <div class="grid grid-3">
-      <a class="pcard" href="/samples/#hardware">
+      <a class="pcard" href="/samples/hardware/">
         <div class="pcard-media"><img src="{_img('pcard-hardware.jpg')}" alt="不锈钢五金环扣样品实拍" loading="lazy"></div>
         <div class="pcard-body">
           <h3>不锈钢五金</h3>
@@ -244,15 +253,15 @@ index_body = f'''
           <div class="pcard-meta"><span>100 件起订 · 查看样品 →</span></div>
         </div>
       </a>
-      <a class="pcard" href="/samples/#zipper">
-        <div class="pcard-media"><img src="{_img('zip-pull.jpg')}" alt="不锈钢拉链拉片特写" loading="lazy"></div>
+      <a class="pcard" href="/samples/zipper/">
+        <div class="pcard-media"><img src="{_img('zip-clasp.jpg')}" alt="不锈钢拉链金牙特写" loading="lazy"></div>
         <div class="pcard-body">
           <h3>不锈钢拉链</h3>
           <p>316 不锈钢链牙拉链，耐盐雾、耐腐蚀，#3/#5/#8 等规格，支持开口、闭口、双头拉链定制。</p>
           <div class="pcard-meta"><span>100 条起订 · 查看样品 →</span></div>
         </div>
       </a>
-      <a class="pcard" href="/samples/#utensil">
+      <a class="pcard" href="/samples/utensil/">
         <div class="pcard-media"><img src="/images/samples/fruit-bowl/main.jpg{_ver(ROOT / 'images/samples/fruit-bowl/main.jpg')}" alt="不锈钢高脚果盘样品" loading="lazy"></div>
         <div class="pcard-body">
           <h3>不锈钢器具</h3>
@@ -385,10 +394,10 @@ SAMPLE_PRODUCTS = [
     ("cup",             "杯子",         "储物水具"),
     ("tea-canister",    "茶罐",         "储物水具"),
     ("teapot",          "茶壶",         "储物水具"),
-    ("lamp-base",       "底座",         "五金配件"),
-    ("hinge",           "合页",         "五金配件"),
-    ("hinge set",       "合页套装",     "五金配件"),
-    ("fine-part",       "精细配件",     "五金配件"),
+    ("lamp-base", "底座", "家居摆件"),
+    ("hinge", "合页", "家居摆件"),
+    ("hinge set", "合页套装", "家居摆件"),
+    ("fine-part", "精细配件", "家居摆件"),
     ("belt-buckle",     "皮带扣",       "五金配件"),
     ("double-d-ring",   "双D扣",        "五金配件"),
     ("padlock",         "锁",           "五金配件"),
@@ -402,6 +411,12 @@ SAMPLE_PRODUCTS = [
     ("arch-handle",     "拱桥",         "五金配件"),
     ("snap-hook",       "勾扣",         "五金配件"),
     ("eyelet",          "鸡眼",         "五金配件"),
+    ("shoulder-buckle","肩带扣",       "五金配件"),
+    ("foot-stud",      "脚钉",         "五金配件"),
+    ("open-d-ring",    "开口D扣",      "五金配件"),
+    ("zipper-pull",    "拉链头",       "五金配件"),
+    ("zipper-tab",     "拉牌",         "五金配件"),
+    ("horse-shoe-buckle","马蹄扣",     "五金配件"),
     ("corkscrew-bent",  "开瓶器（弯柄款）", "餐厨用具"),
 ]
 def scan_products():
@@ -486,6 +501,32 @@ _gal_js = r"""(function(){
 })();"""
 
 samples_body = f'''
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="bar">样品展示</span>
+      <span class="en">SAMPLE GALLERY</span>
+      <p>先选产品线，再看白底样品图与细节实拍。所有样品均为本厂打样与量产实物，支持按图按样定制。</p>
+    </div>
+    <div class="grid grid-3">
+      <a class="pcard" href="/samples/hardware/">
+        <div class="pcard-media"><img src="/images/samples/snap-hook/main.jpg{_ver(ROOT / "images/samples/snap-hook/main.jpg")}" alt="不锈钢箱包五金样品" loading="lazy"></div>
+        <div class="pcard-body"><h3>不锈钢五金</h3><p>勾扣、D 扣、皮带扣、挂锁、拱桥拉手、鸡眼、脚钉、肩带扣等箱包五金样品。</p><div class="pcard-meta"><span>进入样品展示 →</span></div></div>
+      </a>
+      <a class="pcard" href="/samples/zipper/">
+        <div class="pcard-media"><img src="{_img('zip-clasp.jpg')}" alt="不锈钢拉链特写" loading="lazy"></div>
+        <div class="pcard-body"><h3>不锈钢拉链</h3><p>316 不锈钢链牙拉链，#3 / #5 / #8 规格，开口、闭口、双头均可定制。</p><div class="pcard-meta"><span>进入样品展示 →</span></div></div>
+      </a>
+      <a class="pcard" href="/samples/utensil/">
+        <div class="pcard-media"><img src="/images/samples/fruit-bowl/main.jpg{_ver(ROOT / "images/samples/fruit-bowl/main.jpg")}" alt="不锈钢器具样品" loading="lazy"></div>
+        <div class="pcard-body"><h3>不锈钢器具</h3><p>勺、碗、储物罐、水壶、摆件、烛台等器具，打样与量产都在本厂完成。</p><div class="pcard-meta"><span>进入样品展示 →</span></div></div>
+      </a>
+    </div>
+  </div>
+</section>
+'''
+
+hw_body = f'''
 <section class="section" id="hardware">
   <div class="wrap">
     <div class="sec-head">
@@ -498,7 +539,117 @@ samples_body = f'''
   </div>
 </section>
 
-<section class="section" id="zipper">
+<section class="section section--soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="bar">器具定制能到什么程度</span>
+      <span class="en">CAPABILITY</span>
+      <p>不是只能做标准件——从材料、成形到表面，每一环都能按你的要求调。</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card"><span class="num">01</span><h3>材质可选</h3><p>304 食品级（样品勺身带 SUS304 钢印）、316 耐盐雾耐酸碱、430 导磁适配电磁炉、201 成本更优，来料可提供材质报告。</p></div>
+      <div class="card"><span class="num">02</span><h3>成形工艺</h3><p>冲压、拉伸、旋压、激光切割、氩弧焊、点焊、卷边，厚料薄料都能上，异形件开模打样。</p></div>
+      <div class="card"><span class="num">03</span><h3>表面处理</h3><p>镜面抛光、拉丝、喷砂、电解、镀钛金色 / 黑色 / 玫瑰金，也可做磨砂防指纹。</p></div>
+      <div class="card"><span class="num">04</span><h3>尺寸定制</h3><p>从拇指大的调料碟到直径 40cm 的盆，按图放样；公差按图纸要求控制，关键尺寸可全检。</p></div>
+      <div class="card"><span class="num">05</span><h3>logo 与包装</h3><p>激光打标、蚀刻、压印三种上标方式；内盒、彩盒、说明卡按您的品牌做，出货前拍照确认。</p></div>
+      <div class="card"><span class="num">06</span><h3>小批量也接</h3><p>常规款 100 件起，开模定制按模具费+数量核算，打样费确认大货后可抵货款。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="bar">先见实物，再开模具</span>
+      <span class="en">3D PRINTING PROTOTYPE</span>
+      <p>图纸或方案一经确认，我们会先用 3D 打印把样品按 1:1 打出来——造型、比例、结构装配在开模之前就能亲手确认，改型只需改打印文件，不动模具、不花模具费。</p>
+    </div>
+    <div class="proto">
+      <figure class="proto-lead">
+        <img src="/images/process/3d-print-group.jpg" alt="3D 打印样品实拍：烛台、摆件、相框等按客户图纸 1:1 打印的白样">
+        <figcaption>3D 打印白样实拍：烛台、摆件、相框、餐具……1:1 还原图纸造型</figcaption>
+      </figure>
+      <div class="proto-row">
+        <figure>
+          <img src="/images/process/3d-print-detail-1.jpg" alt="3D 打印样品细节：烛台托盘与珠链杆身成型效果" loading="lazy">
+          <figcaption>异形曲面、串珠杆身照样清晰成型</figcaption>
+        </figure>
+        <figure>
+          <img src="/images/process/3d-print-detail-2.jpg" alt="3D 打印样品细节：壁厚与底座比例与量产实物一致" loading="lazy">
+          <figcaption>壁厚、底座比例与量产件一致</figcaption>
+        </figure>
+        <div class="proto-note">
+          <b>为什么先打 3D 样？</b>
+          <ul>
+            <li><b>看得见摸得着</b>：屏幕上的效果图和实物是两回事，拿到手才能判断比例和握感</li>
+            <li><b>改型零模具成本</b>：不满意只改打印文件，反复调整到满意再开模</li>
+            <li><b>避免开模后返工</b>：结构、装配关系在白样阶段全部验证完</li>
+            <li><b>交期更快</b>：3D 样 3–7 天到手，比直接开模试产快得多</li>
+          </ul>
+        </div>
+      </div>
+      <figure class="proto-lead">
+        <img src="/images/process/metal-finish.jpg" alt="3D 打样确认后的不锈钢成品：镜面抛光电镀实拍" loading="lazy">
+        <figcaption>白样确认后转入五金量产：镜面抛光 + 电镀，成品质感在打样阶段就能预判</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="bar">从一张图到一批货</span>
+      <span class="en">PROCESS</span>
+    </div>
+    <div class="steps">
+      <div class="step"><b>发图 / 寄样</b><p>照片、手绘图、CAD 都行</p></div>
+      <div class="step"><b>工艺评估</b><p>48 小时给方案与报价</p></div>
+      <div class="step"><b>3D 打样确认</b><p>3–7 天出 1:1 白样，确认后开模</p></div>
+      <div class="step"><b>批量生产</b><p>30% 定金排产</p></div>
+      <div class="step"><b>验货发货</b><p>全检后物流直达</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft" id="inquiry">
+  <div class="wrap">
+    <div class="grid grid-2" style="align-items:start">
+      <div>
+        <div class="sec-head" style="text-align:left;margin-bottom:18px">
+          <span class="bar">有样品或图纸？发过来</span>
+          <span class="en">ENQUIRY</span>
+          <p>写清用途、数量、材质要求即可，工艺问题我们帮你判断。</p>
+        </div>
+        <ul style="font-size:14.5px;color:var(--ink-2);line-height:2.2">
+          <li>📱 电话 / 微信：<b>180 0275 8559</b>（微信同号，可直接发图）</li>
+          <li>✉ 邮箱：<b>sales@osheaccessories.com</b></li>
+          <li>🏭 地址：东莞市长安镇厦边社区大板地一路10号8幢</li>
+          <li>🕘 周一至周六 08:30–18:30</li>
+        </ul>
+      </div>
+      <div class="form">{form("内贸站询价 — 不锈钢器具定制", "/samples/")}</div>
+    </div>
+  </div>
+</section>
+
+<div class="pmodal" id="pmodal">
+  <div class="pm-box">
+    <button class="pm-close" type="button" aria-label="关闭">×</button>
+    <div class="pm-head"><b id="pmName"></b><span id="pmCat"></span><span class="pm-count" id="pmCount"></span></div>
+    <div class="pm-stage">
+      <button class="pm-arrow pm-prev" type="button" aria-label="上一张">‹</button>
+      <img id="pmImg" alt="">
+      <button class="pm-arrow pm-next" type="button" aria-label="下一张">›</button>
+    </div>
+    <div class="pm-thumbs" id="pmThumbs"></div>
+  </div>
+</div>
+<script>
+{_gal_js}
+</script>'''
+
+zip_body = f'''<section class="section" id="zipper">
   <div class="wrap">
     <div class="sec-head">
       <span class="bar">不锈钢拉链样品</span>
@@ -513,7 +664,117 @@ samples_body = f'''
   </div>
 </section>
 
-<section class="section" id="utensil">
+<section class="section section--soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="bar">器具定制能到什么程度</span>
+      <span class="en">CAPABILITY</span>
+      <p>不是只能做标准件——从材料、成形到表面，每一环都能按你的要求调。</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card"><span class="num">01</span><h3>材质可选</h3><p>304 食品级（样品勺身带 SUS304 钢印）、316 耐盐雾耐酸碱、430 导磁适配电磁炉、201 成本更优，来料可提供材质报告。</p></div>
+      <div class="card"><span class="num">02</span><h3>成形工艺</h3><p>冲压、拉伸、旋压、激光切割、氩弧焊、点焊、卷边，厚料薄料都能上，异形件开模打样。</p></div>
+      <div class="card"><span class="num">03</span><h3>表面处理</h3><p>镜面抛光、拉丝、喷砂、电解、镀钛金色 / 黑色 / 玫瑰金，也可做磨砂防指纹。</p></div>
+      <div class="card"><span class="num">04</span><h3>尺寸定制</h3><p>从拇指大的调料碟到直径 40cm 的盆，按图放样；公差按图纸要求控制，关键尺寸可全检。</p></div>
+      <div class="card"><span class="num">05</span><h3>logo 与包装</h3><p>激光打标、蚀刻、压印三种上标方式；内盒、彩盒、说明卡按您的品牌做，出货前拍照确认。</p></div>
+      <div class="card"><span class="num">06</span><h3>小批量也接</h3><p>常规款 100 件起，开模定制按模具费+数量核算，打样费确认大货后可抵货款。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="bar">先见实物，再开模具</span>
+      <span class="en">3D PRINTING PROTOTYPE</span>
+      <p>图纸或方案一经确认，我们会先用 3D 打印把样品按 1:1 打出来——造型、比例、结构装配在开模之前就能亲手确认，改型只需改打印文件，不动模具、不花模具费。</p>
+    </div>
+    <div class="proto">
+      <figure class="proto-lead">
+        <img src="/images/process/3d-print-group.jpg" alt="3D 打印样品实拍：烛台、摆件、相框等按客户图纸 1:1 打印的白样">
+        <figcaption>3D 打印白样实拍：烛台、摆件、相框、餐具……1:1 还原图纸造型</figcaption>
+      </figure>
+      <div class="proto-row">
+        <figure>
+          <img src="/images/process/3d-print-detail-1.jpg" alt="3D 打印样品细节：烛台托盘与珠链杆身成型效果" loading="lazy">
+          <figcaption>异形曲面、串珠杆身照样清晰成型</figcaption>
+        </figure>
+        <figure>
+          <img src="/images/process/3d-print-detail-2.jpg" alt="3D 打印样品细节：壁厚与底座比例与量产实物一致" loading="lazy">
+          <figcaption>壁厚、底座比例与量产件一致</figcaption>
+        </figure>
+        <div class="proto-note">
+          <b>为什么先打 3D 样？</b>
+          <ul>
+            <li><b>看得见摸得着</b>：屏幕上的效果图和实物是两回事，拿到手才能判断比例和握感</li>
+            <li><b>改型零模具成本</b>：不满意只改打印文件，反复调整到满意再开模</li>
+            <li><b>避免开模后返工</b>：结构、装配关系在白样阶段全部验证完</li>
+            <li><b>交期更快</b>：3D 样 3–7 天到手，比直接开模试产快得多</li>
+          </ul>
+        </div>
+      </div>
+      <figure class="proto-lead">
+        <img src="/images/process/metal-finish.jpg" alt="3D 打样确认后的不锈钢成品：镜面抛光电镀实拍" loading="lazy">
+        <figcaption>白样确认后转入五金量产：镜面抛光 + 电镀，成品质感在打样阶段就能预判</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="bar">从一张图到一批货</span>
+      <span class="en">PROCESS</span>
+    </div>
+    <div class="steps">
+      <div class="step"><b>发图 / 寄样</b><p>照片、手绘图、CAD 都行</p></div>
+      <div class="step"><b>工艺评估</b><p>48 小时给方案与报价</p></div>
+      <div class="step"><b>3D 打样确认</b><p>3–7 天出 1:1 白样，确认后开模</p></div>
+      <div class="step"><b>批量生产</b><p>30% 定金排产</p></div>
+      <div class="step"><b>验货发货</b><p>全检后物流直达</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft" id="inquiry">
+  <div class="wrap">
+    <div class="grid grid-2" style="align-items:start">
+      <div>
+        <div class="sec-head" style="text-align:left;margin-bottom:18px">
+          <span class="bar">有样品或图纸？发过来</span>
+          <span class="en">ENQUIRY</span>
+          <p>写清用途、数量、材质要求即可，工艺问题我们帮你判断。</p>
+        </div>
+        <ul style="font-size:14.5px;color:var(--ink-2);line-height:2.2">
+          <li>📱 电话 / 微信：<b>180 0275 8559</b>（微信同号，可直接发图）</li>
+          <li>✉ 邮箱：<b>sales@osheaccessories.com</b></li>
+          <li>🏭 地址：东莞市长安镇厦边社区大板地一路10号8幢</li>
+          <li>🕘 周一至周六 08:30–18:30</li>
+        </ul>
+      </div>
+      <div class="form">{form("内贸站询价 — 不锈钢器具定制", "/samples/")}</div>
+    </div>
+  </div>
+</section>
+
+<div class="pmodal" id="pmodal">
+  <div class="pm-box">
+    <button class="pm-close" type="button" aria-label="关闭">×</button>
+    <div class="pm-head"><b id="pmName"></b><span id="pmCat"></span><span class="pm-count" id="pmCount"></span></div>
+    <div class="pm-stage">
+      <button class="pm-arrow pm-prev" type="button" aria-label="上一张">‹</button>
+      <img id="pmImg" alt="">
+      <button class="pm-arrow pm-next" type="button" aria-label="下一张">›</button>
+    </div>
+    <div class="pm-thumbs" id="pmThumbs"></div>
+  </div>
+</div>
+<script>
+{_gal_js}
+</script>'''
+
+ut_body = f'''<section class="section" id="utensil">
   <div class="wrap">
     <div class="sec-head">
       <span class="bar">不锈钢器具样品</span>
@@ -635,10 +896,25 @@ samples_body = f'''
 {_gal_js}
 </script>'''
 
-page("samples/index.html", "样品展示 — 不锈钢餐具/厨具/器具定制实拍 | 欧奢五金",
-     "欧奢五金不锈钢器具定制样品展示：多功能勺子、碗、储物罐、水壶、摆件、摆件花、烛台，白底主图+细节实拍，304/316 食品级材质，按图来样定制，100 件起。",
+page("samples/index.html", "样品展示 — 不锈钢五金/拉链/器具定制实拍 | 欧奢五金",
+     "欧奢五金样品展示：不锈钢五金、不锈钢拉链、不锈钢器具三大产品线，白底主图+细节实拍，304/316 材质，按图来样定制，100 件起。",
      samples_body, "/samples/",
-     h1="样品展示", sub="不锈钢器具定制 · 白底主图 + 细节实拍 · 来图来样打样。")
+     h1="样品展示", sub="三大产品线 · 白底主图 + 细节实拍 · 来图来样打样。")
+
+page("samples/hardware/index.html", "不锈钢五金样品 — 勾扣/D扣/皮带扣/挂锁定制实拍 | 欧奢五金",
+     "欧奢五金箱包五金样品展示：勾扣、D 扣、皮带扣、磁铁包扣、挂锁、拱桥拉手、鸡眼、脚钉等，白底主图+细节实拍，304/316 不锈钢按图定制。",
+     hw_body, "/samples/",
+     h1="不锈钢五金样品", sub="箱包五金 · 白底主图 + 细节实拍 · 按图按样定制。")
+
+page("samples/zipper/index.html", "不锈钢拉链样品 — 316 链牙拉链定制 | 欧奢五金",
+     "欧奢五金不锈钢拉链样品与定制说明：316 不锈钢链牙，#3/#5/#8 规格，开口、闭口、双头拉链，耐盐雾耐腐蚀，支持来图来样打样。",
+     zip_body, "/samples/",
+     h1="不锈钢拉链样品", sub="316 不锈钢链牙 · #3/#5/#8 规格 · 来图来样打样。")
+
+page("samples/utensil/index.html", "不锈钢器具样品 — 勺/碗/储物罐/水壶/烛台定制实拍 | 欧奢五金",
+     "欧奢五金不锈钢器具定制样品展示：多功能勺子、碗、储物罐、水壶、摆件、烛台，白底主图+细节实拍，304/316 食品级材质，按图来样定制，100 件起。",
+     ut_body, "/samples/",
+     h1="不锈钢器具样品", sub="餐厨器具与家居摆件 · 白底主图 + 细节实拍 · 来图来样打样。")
 
 # ═══════════════════════ 服务 ═══════════════════════
 svc_body = f'''

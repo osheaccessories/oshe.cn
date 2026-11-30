@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://oshee.cn/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://oshee.cn/samples/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://oshee.cn/samples/hardware/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://oshee.cn/samples/zipper/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://oshee.cn/samples/utensil/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://oshee.cn/services/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://oshee.cn/about/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://oshee.cn/blog/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
