@@ -233,35 +233,33 @@ index_body = f'''
     <div class="sec-head">
       <span class="bar">三大产品线</span>
       <span class="en">PRODUCTS</span>
-      <p>铜五金、不锈钢五金、不锈钢拉链，均支持按图纸或样品定制。实物与工艺细节请看样品展示。</p>
+      <p>不锈钢五金、不锈钢拉链、不锈钢器具，均支持按图纸或样品定制。点击卡片进入对应的样品展示板块。</p>
     </div>
     <div class="grid grid-3">
-      <div class="pcard">
-        <div class="pcard-media">产 品 图 片 占 位</div>
+      <a class="pcard" href="/samples/#hardware">
+        <div class="pcard-media"><img src="{_img('pcard-hardware.jpg')}" alt="不锈钢五金环扣样品实拍" loading="lazy"></div>
         <div class="pcard-body">
-          <h3>铜箱包五金</h3>
-          <p>铜质 D 环、三角环、八字扣、插扣、铆钉、脚钉等。材质 H62/H65 黄铜，表面滚光、电镀、仿古多种工艺。</p>
-          <div class="pcard-meta"><span>100 件起订</span></div>
+          <h3>不锈钢五金</h3>
+          <p>304/316 不锈钢 D 环、三角环、调节扣、勾扣、拉片、铆钉等，强度高、不生锈，适合户外包、工具包、医卫行业箱包。</p>
+          <div class="pcard-meta"><span>100 件起订 · 查看样品 →</span></div>
         </div>
-      </div>
-      <div class="pcard">
-        <div class="pcard-media">产 品 图 片 占 位</div>
-        <div class="pcard-body">
-          <h3>不锈钢箱包五金</h3>
-          <p>304/316 不锈钢环扣、勾扣、调节扣、拉片。强度高、不生锈，适合户外包、工具包、医卫行业箱包。</p>
-          <div class="pcard-meta"><span>100 件起订</span></div>
-        </div>
-      </div>
-      <div class="pcard">
-        <div class="pcard-media">产 品 图 片 占 位</div>
+      </a>
+      <a class="pcard" href="/samples/#zipper">
+        <div class="pcard-media"><img src="{_img('zip-pull.jpg')}" alt="不锈钢拉链拉片特写" loading="lazy"></div>
         <div class="pcard-body">
           <h3>不锈钢拉链</h3>
           <p>316 不锈钢链牙拉链，耐盐雾、耐腐蚀，#3/#5/#8 等规格，支持开口、闭口、双头拉链定制。</p>
-          <div class="pcard-meta"><span>100 条起订</span></div>
+          <div class="pcard-meta"><span>100 条起订 · 查看样品 →</span></div>
         </div>
-      </div>
-    </div>
-    
+      </a>
+      <a class="pcard" href="/samples/#utensil">
+        <div class="pcard-media"><img src="/images/samples/fruit-bowl/main.jpg{_ver(ROOT / 'images/samples/fruit-bowl/main.jpg')}" alt="不锈钢高脚果盘样品" loading="lazy"></div>
+        <div class="pcard-body">
+          <h3>不锈钢器具</h3>
+          <p>勺、碗、盆、储物罐、水壶、烛台、摆件等器具，打样与量产都在本厂完成，支持按图开模定制。</p>
+          <div class="pcard-meta"><span>100 件起订 · 查看样品 →</span></div>
+        </div>
+      </a>
   </div>
 </section>
 
@@ -391,6 +389,19 @@ SAMPLE_PRODUCTS = [
     ("hinge",           "合页",         "五金配件"),
     ("hinge set",       "合页套装",     "五金配件"),
     ("fine-part",       "精细配件",     "五金配件"),
+    ("belt-buckle",     "皮带扣",       "五金配件"),
+    ("double-d-ring",   "双D扣",        "五金配件"),
+    ("padlock",         "锁",           "五金配件"),
+    ("c-snap-hook",     "C勾扣",        "五金配件"),
+    ("d-snap-hook",     "D勾扣",        "五金配件"),
+    ("d-ring",          "D扣",          "五金配件"),
+    ("screw-lock",      "拧锁",         "五金配件"),
+    ("magnet-snap",     "磁铁包扣",     "五金配件"),
+    ("big-eyelet",      "大鸡眼",       "五金配件"),
+    ("flip-lock",       "翻盖锁",       "五金配件"),
+    ("arch-handle",     "拱桥",         "五金配件"),
+    ("snap-hook",       "勾扣",         "五金配件"),
+    ("eyelet",          "鸡眼",         "五金配件"),
     ("corkscrew-bent",  "开瓶器（弯柄款）", "餐厨用具"),
 ]
 def scan_products():
@@ -408,19 +419,15 @@ def scan_products():
 
 PRODUCTS_DATA = scan_products()
 
-_filt = ['<button type="button" class="on" data-f="all">全部<em>%d</em></button>' % len(PRODUCTS_DATA)]
-for _cat in SAMPLE_CATS:
-    _n = sum(1 for _p in PRODUCTS_DATA if _p["cat"] == _cat)
-    _filt.append(f'<button type="button" data-f="{_cat}">{_cat}<em>{_n}</em></button>')
-
-_cards = []
+_card_tpl = ('<button type="button" class="gal-item" data-i="{i}" data-c="{cat}">'
+             '<span class="gal-img"><img src="{main}" alt="{name} 白底样品图 — 欧奢五金" loading="lazy"></span>'
+             '<span class="gal-name">{name}</span>'
+             '<span class="gal-n">{n} 张实拍 · 点击查看</span>'
+             '</button>')
+_cards_hw, _cards_ut = [], []
 for _i, _p in enumerate(PRODUCTS_DATA):
-    _cards.append(
-        f'<button type="button" class="gal-item" data-i="{_i}" data-c="{_p["cat"]}">'
-        f'<span class="gal-img"><img src="{_p["main"]}" alt="{_p["name"]} 白底样品图 — 欧奢五金" loading="lazy"></span>'
-        f'<span class="gal-name">{_p["name"]}</span>'
-        f'<span class="gal-n">{_p["n"]} 张实拍 · 点击查看</span>'
-        f'</button>')
+    _c = _card_tpl.format(i=_i, cat=_p["cat"], main=_p["main"], name=_p["name"], n=_p["n"])
+    (_cards_hw if _p["cat"] == "五金配件" else _cards_ut).append(_c)
 
 import json as _json
 _DATA_JS = _json.dumps([dict(name=_p["name"], cat=_p["cat"], imgs=_p["imgs"]) for _p in PRODUCTS_DATA],
@@ -479,15 +486,41 @@ _gal_js = r"""(function(){
 })();"""
 
 samples_body = f'''
-<section class="section">
+<section class="section" id="hardware">
   <div class="wrap">
     <div class="sec-head">
-      <span class="bar">不锈钢器具定制样品</span>
-      <span class="en">SAMPLE GALLERY</span>
+      <span class="bar">不锈钢五金样品</span>
+      <span class="en">HARDWARE</span>
+      <p>勾扣、D 扣、皮带扣、铰链、挂锁、拱桥拉手、鸡眼、底座……本厂打样与量产的实物：首图为白底样品图，点开可看材质、钢印、工艺细节。</p>
+    </div>
+    <div class="gal-grid">{"".join(_cards_hw)}</div>
+    <p class="gal-note">说明：样品图为工艺与结构参考，尺寸、材质（304 / 316）、表面处理均可按您的图纸调整；涉及客户私模的产品不公开展示。</p>
+  </div>
+</section>
+
+<section class="section" id="zipper">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="bar">不锈钢拉链样品</span>
+      <span class="en">ZIPPERS</span>
+      <p>316 不锈钢链牙拉链，#3 / #5 / #8 规格，开口、闭口、双头均可定制。</p>
+    </div>
+    <div class="zip-empty">
+      <b>拉链样品图整理中</b>
+      <p>拉链打样与量产实拍正在整理上传；需要看实物可直接联系客服，样品 2–3 天寄出，确认大货后样品费抵货款。</p>
+      <a class="btn btn-accent" href="/contact/">联系客服要样品</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="utensil">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="bar">不锈钢器具样品</span>
+      <span class="en">UTENSILS</span>
       <p>勺子、碗、储物罐、水壶、摆件、烛台……都是本厂打样与量产的实物：首图为白底样品图，点开可看材质、钢印、工艺细节。</p>
     </div>
-    <div class="gal-bar">{"".join(_filt)}</div>
-    <div class="gal-grid">{"".join(_cards)}</div>
+    <div class="gal-grid">{"".join(_cards_ut)}</div>
     <p class="gal-note">说明：样品图为工艺与结构参考，尺寸、材质（201 / 304 / 316）、表面处理均可按您的图纸调整；涉及客户私模的产品不公开展示。</p>
   </div>
 </section>
