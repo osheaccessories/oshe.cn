@@ -401,7 +401,8 @@ SAMPLE_PRODUCTS = [
     ("belt-buckle",     "皮带扣",       "五金配件"),
     ("double-d-ring",   "双D扣",        "五金配件"),
     ("padlock",         "锁",           "五金配件"),
-    ("c-snap-hook",     "C勾扣",        "五金配件"),
+    ("c-snap-hook",     "C勾扣·旋转款", "五金配件"),
+    ("c-snap-hook-tbar","C勾扣·T形杆款","五金配件"),
     ("d-snap-hook",     "D勾扣",        "五金配件"),
     ("d-ring",          "D扣",          "五金配件"),
     ("screw-lock",      "拧锁",         "五金配件"),
@@ -510,7 +511,7 @@ samples_body = f'''
     </div>
     <div class="grid grid-3">
       <a class="pcard" href="/samples/hardware/">
-        <div class="pcard-media"><img src="/images/samples/snap-hook/main.jpg{_ver(ROOT / "images/samples/snap-hook/main.jpg")}" alt="不锈钢箱包五金样品" loading="lazy"></div>
+        <div class="pcard-media"><img src="{_img('pcard-hardware.jpg')}" alt="不锈钢箱包五金样品" loading="lazy"></div>
         <div class="pcard-body"><h3>不锈钢五金</h3><p>勾扣、D 扣、皮带扣、挂锁、拱桥拉手、鸡眼、脚钉、肩带扣等箱包五金样品。</p><div class="pcard-meta"><span>进入样品展示 →</span></div></div>
       </a>
       <a class="pcard" href="/samples/zipper/">
@@ -1034,6 +1035,16 @@ about_body = f'''
     <div class="grid grid-2">
       <div class="card"><h3>我们的承诺</h3><p>不展示没拿到的检测报告，不接做不到的交期，不报含水分的价格。能做就说能做，做不到就说做不到。</p></div>
       <div class="card"><h3>工厂信息</h3><p>欧奢（东莞）五金有限公司<br>地址：广东省东莞市长安镇厦边社区大板地一路10号8幢<br>欢迎客户实地看厂，提前一天预约即可。</p></div>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><span class="bar">厂区实景</span><span class="en">OUR FACTORY</span><p>自有厂房与园区实景，欢迎预约实地看厂。</p></div>
+    <div class="factory-gal">
+      <figure class="fg-main"><img src="{_img("factory-campus.jpg")}" alt="欧奢五金厂区园区全景" loading="lazy"><figcaption>厂区园区实景</figcaption></figure>
+      <figure><img src="{_img("factory-building.jpg")}" alt="欧奢五金厂房外景" loading="lazy"><figcaption>11 号厂房</figcaption></figure>
+      <figure><img src="{_img("factory-view.jpg")}" alt="欧奢五金园区道路" loading="lazy"><figcaption>园区道路</figcaption></figure>
     </div>
   </div>
 </section>
