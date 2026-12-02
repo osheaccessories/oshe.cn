@@ -37,7 +37,7 @@ def nav_html(cur):
                 f'<div class="nav-drop"><a{cls} href="{href}">{name}</a>'
                 f'<div class="nav-sub">'
                 f'<a href="/samples/hardware/">不锈钢五金</a>'
-                f'<a href="/samples/zipper/">不锈钢拉链</a>'
+                f'<a href="/samples/zipper/">拉链</a>'
                 f'<a href="/samples/utensil/">不锈钢器具</a>'
                 f'</div></div>')
         else:
@@ -254,10 +254,10 @@ index_body = f'''
         </div>
       </a>
       <a class="pcard" href="/samples/zipper/">
-        <div class="pcard-media"><img src="{_img('zip-clasp.jpg')}" alt="不锈钢拉链金牙特写" loading="lazy"></div>
+        <div class="pcard-media"><img src="{_img('zip-clasp.jpg')}" alt="拉链金牙特写" loading="lazy"></div>
         <div class="pcard-body">
-          <h3>不锈钢拉链</h3>
-          <p>316 不锈钢链牙拉链，耐盐雾、耐腐蚀，#3/#5/#8 等规格，支持开口、闭口、双头拉链定制。</p>
+          <h3>拉链</h3>
+          <p>不锈钢拉链与铜拉链，#3/#5/#8 等规格，支持开口、闭口、双头拉链定制。</p>
           <div class="pcard-meta"><span>100 条起订 · 查看样品 →</span></div>
         </div>
       </a>
@@ -419,6 +419,22 @@ SAMPLE_PRODUCTS = [
     ("zipper-tab",     "拉牌",         "五金配件"),
     ("horse-shoe-buckle","马蹄扣",     "五金配件"),
     ("corkscrew-bent",  "开瓶器（弯柄款）", "餐厨用具"),
+    ("top-bottom-stop", "上下止",       "不锈钢拉链"),
+    ("zip-s5-y-silver",        "五号银色y牙",         "不锈钢拉链"),
+    ("zip-s5-corn-double",     "五号双头银色玉米牙",   "不锈钢拉链"),
+    ("zip-s5-corn-brown",      "五号银色玉米牙·棕织带", "不锈钢拉链"),
+    ("zip-s5-corn-wine",       "五号银色玉米牙·酒红织带","不锈钢拉链"),
+    ("zip-s5-corn-black",      "五号银色玉米牙·黑织带", "不锈钢拉链"),
+    ("zip-s5-y-half",          "五号银色y牙·半包拉头",  "不锈钢拉链"),
+    ("zip-s3-flat",            "三号银色平牙",         "不锈钢拉链"),
+    ("zip-s3-y-square",        "三号银色y牙·方拉头",   "不锈钢拉链"),
+    ("zip-s3-y-straight",      "三号银色直排y牙",      "不锈钢拉链"),
+    ("zip-s3-corn",            "三号银色玉米牙",       "不锈钢拉链"),
+    ("zip-s3-y-round",         "三号银色y牙·圆拉头",   "不锈钢拉链"),
+    ("zip-s5-euro-gold-black", "五号欧牙金色·黑织带",  "铜拉链"),
+    ("zip-s5-euro-gold-wine",  "五号欧牙金色·酒红织带", "铜拉链"),
+    ("zip-s3-euro-gold-black", "三号金色欧牙·黑织带",  "铜拉链"),
+    ("zip-s3-euro-gold-wine",  "三号金色欧牙·酒红织带", "铜拉链"),
 ]
 def scan_products():
     out = []
@@ -440,10 +456,17 @@ _card_tpl = ('<button type="button" class="gal-item" data-i="{i}" data-c="{cat}"
              '<span class="gal-name">{name}</span>'
              '<span class="gal-n">{n} 张实拍 · 点击查看</span>'
              '</button>')
-_cards_hw, _cards_ut = [], []
+_cards_hw, _cards_ut, _cards_zip, _cards_zipcu = [], [], [], []
 for _i, _p in enumerate(PRODUCTS_DATA):
     _c = _card_tpl.format(i=_i, cat=_p["cat"], main=_p["main"], name=_p["name"], n=_p["n"])
-    (_cards_hw if _p["cat"] == "五金配件" else _cards_ut).append(_c)
+    if _p["cat"] == "五金配件":
+        _cards_hw.append(_c)
+    elif _p["cat"] == "不锈钢拉链":
+        _cards_zip.append(_c)
+    elif _p["cat"] == "铜拉链":
+        _cards_zipcu.append(_c)
+    else:
+        _cards_ut.append(_c)
 
 import json as _json
 _DATA_JS = _json.dumps([dict(name=_p["name"], cat=_p["cat"], imgs=_p["imgs"]) for _p in PRODUCTS_DATA],
@@ -516,7 +539,7 @@ samples_body = f'''
       </a>
       <a class="pcard" href="/samples/zipper/">
         <div class="pcard-media"><img src="{_img('zip-clasp.jpg')}" alt="不锈钢拉链特写" loading="lazy"></div>
-        <div class="pcard-body"><h3>不锈钢拉链</h3><p>316 不锈钢链牙拉链，#3 / #5 / #8 规格，开口、闭口、双头均可定制。</p><div class="pcard-meta"><span>进入样品展示 →</span></div></div>
+        <div class="pcard-body"><h3>拉链</h3><p>不锈钢拉链与铜拉链，#3 / #5 / #8 规格，开口、闭口、双头均可定制。</p><div class="pcard-meta"><span>进入样品展示 →</span></div></div>
       </a>
       <a class="pcard" href="/samples/utensil/">
         <div class="pcard-media"><img src="/images/samples/fruit-bowl/main.jpg{_ver(ROOT / "images/samples/fruit-bowl/main.jpg")}" alt="不锈钢器具样品" loading="lazy"></div>
@@ -554,45 +577,6 @@ hw_body = f'''
       <div class="card"><span class="num">04</span><h3>尺寸定制</h3><p>从拇指大的调料碟到直径 40cm 的盆，按图放样；公差按图纸要求控制，关键尺寸可全检。</p></div>
       <div class="card"><span class="num">05</span><h3>logo 与包装</h3><p>激光打标、蚀刻、压印三种上标方式；内盒、彩盒、说明卡按您的品牌做，出货前拍照确认。</p></div>
       <div class="card"><span class="num">06</span><h3>小批量也接</h3><p>常规款 100 件起，开模定制按模具费+数量核算，打样费确认大货后可抵货款。</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="bar">先见实物，再开模具</span>
-      <span class="en">3D PRINTING PROTOTYPE</span>
-      <p>图纸或方案一经确认，我们会先用 3D 打印把样品按 1:1 打出来——造型、比例、结构装配在开模之前就能亲手确认，改型只需改打印文件，不动模具、不花模具费。</p>
-    </div>
-    <div class="proto">
-      <figure class="proto-lead">
-        <img src="/images/process/3d-print-group.jpg" alt="3D 打印样品实拍：烛台、摆件、相框等按客户图纸 1:1 打印的白样">
-        <figcaption>3D 打印白样实拍：烛台、摆件、相框、餐具……1:1 还原图纸造型</figcaption>
-      </figure>
-      <div class="proto-row">
-        <figure>
-          <img src="/images/process/3d-print-detail-1.jpg" alt="3D 打印样品细节：烛台托盘与珠链杆身成型效果" loading="lazy">
-          <figcaption>异形曲面、串珠杆身照样清晰成型</figcaption>
-        </figure>
-        <figure>
-          <img src="/images/process/3d-print-detail-2.jpg" alt="3D 打印样品细节：壁厚与底座比例与量产实物一致" loading="lazy">
-          <figcaption>壁厚、底座比例与量产件一致</figcaption>
-        </figure>
-        <div class="proto-note">
-          <b>为什么先打 3D 样？</b>
-          <ul>
-            <li><b>看得见摸得着</b>：屏幕上的效果图和实物是两回事，拿到手才能判断比例和握感</li>
-            <li><b>改型零模具成本</b>：不满意只改打印文件，反复调整到满意再开模</li>
-            <li><b>避免开模后返工</b>：结构、装配关系在白样阶段全部验证完</li>
-            <li><b>交期更快</b>：3D 样 3–7 天到手，比直接开模试产快得多</li>
-          </ul>
-        </div>
-      </div>
-      <figure class="proto-lead">
-        <img src="/images/process/metal-finish.jpg" alt="3D 打样确认后的不锈钢成品：镜面抛光电镀实拍" loading="lazy">
-        <figcaption>白样确认后转入五金量产：镜面抛光 + 电镀，成品质感在打样阶段就能预判</figcaption>
-      </figure>
     </div>
   </div>
 </section>
@@ -653,15 +637,19 @@ hw_body = f'''
 zip_body = f'''<section class="section" id="zipper">
   <div class="wrap">
     <div class="sec-head">
-      <span class="bar">不锈钢拉链样品</span>
+      <span class="bar">拉链样品</span>
       <span class="en">ZIPPERS</span>
-      <p>316 不锈钢链牙拉链，#3 / #5 / #8 规格，开口、闭口、双头均可定制。</p>
+      <p>#3 / #5 / #8 规格，开口、闭口、双头均可定制，链牙与织带颜色按需选配。</p>
     </div>
-    <div class="zip-empty">
-      <b>拉链样品图整理中</b>
-      <p>拉链打样与量产实拍正在整理上传；需要看实物可直接联系客服，样品 2–3 天寄出，确认大货后样品费抵货款。</p>
-      <a class="btn btn-accent" href="/contact/">联系客服要样品</a>
+    <div class="sec-head" style="text-align:left;margin:8px 0 14px">
+      <span class="bar">不锈钢拉链</span>
     </div>
+    <div class="gal-grid">{"".join(_cards_zip)}</div>
+    <div class="sec-head" style="text-align:left;margin:34px 0 14px">
+      <span class="bar">铜拉链</span>
+    </div>
+    <div class="gal-grid">{"".join(_cards_zipcu)}</div>
+    <p class="gal-note">说明：首图为白底样品图，点开可看链牙、滑块细节；布带颜色、链牙表面（金 / 银枪色 / 黑）、规格均可按您的需求定制。</p>
   </div>
 </section>
 
@@ -679,45 +667,6 @@ zip_body = f'''<section class="section" id="zipper">
       <div class="card"><span class="num">04</span><h3>尺寸定制</h3><p>从拇指大的调料碟到直径 40cm 的盆，按图放样；公差按图纸要求控制，关键尺寸可全检。</p></div>
       <div class="card"><span class="num">05</span><h3>logo 与包装</h3><p>激光打标、蚀刻、压印三种上标方式；内盒、彩盒、说明卡按您的品牌做，出货前拍照确认。</p></div>
       <div class="card"><span class="num">06</span><h3>小批量也接</h3><p>常规款 100 件起，开模定制按模具费+数量核算，打样费确认大货后可抵货款。</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="bar">先见实物，再开模具</span>
-      <span class="en">3D PRINTING PROTOTYPE</span>
-      <p>图纸或方案一经确认，我们会先用 3D 打印把样品按 1:1 打出来——造型、比例、结构装配在开模之前就能亲手确认，改型只需改打印文件，不动模具、不花模具费。</p>
-    </div>
-    <div class="proto">
-      <figure class="proto-lead">
-        <img src="/images/process/3d-print-group.jpg" alt="3D 打印样品实拍：烛台、摆件、相框等按客户图纸 1:1 打印的白样">
-        <figcaption>3D 打印白样实拍：烛台、摆件、相框、餐具……1:1 还原图纸造型</figcaption>
-      </figure>
-      <div class="proto-row">
-        <figure>
-          <img src="/images/process/3d-print-detail-1.jpg" alt="3D 打印样品细节：烛台托盘与珠链杆身成型效果" loading="lazy">
-          <figcaption>异形曲面、串珠杆身照样清晰成型</figcaption>
-        </figure>
-        <figure>
-          <img src="/images/process/3d-print-detail-2.jpg" alt="3D 打印样品细节：壁厚与底座比例与量产实物一致" loading="lazy">
-          <figcaption>壁厚、底座比例与量产件一致</figcaption>
-        </figure>
-        <div class="proto-note">
-          <b>为什么先打 3D 样？</b>
-          <ul>
-            <li><b>看得见摸得着</b>：屏幕上的效果图和实物是两回事，拿到手才能判断比例和握感</li>
-            <li><b>改型零模具成本</b>：不满意只改打印文件，反复调整到满意再开模</li>
-            <li><b>避免开模后返工</b>：结构、装配关系在白样阶段全部验证完</li>
-            <li><b>交期更快</b>：3D 样 3–7 天到手，比直接开模试产快得多</li>
-          </ul>
-        </div>
-      </div>
-      <figure class="proto-lead">
-        <img src="/images/process/metal-finish.jpg" alt="3D 打样确认后的不锈钢成品：镜面抛光电镀实拍" loading="lazy">
-        <figcaption>白样确认后转入五金量产：镜面抛光 + 电镀，成品质感在打样阶段就能预判</figcaption>
-      </figure>
     </div>
   </div>
 </section>
