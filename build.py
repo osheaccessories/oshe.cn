@@ -36,8 +36,8 @@ def nav_html(cur):
             out.append(
                 f'<div class="nav-drop"><a{cls} href="{href}">{name}</a>'
                 f'<div class="nav-sub">'
-                f'<a href="/samples/hardware/">不锈钢五金</a>'
                 f'<a href="/samples/zipper/">拉链</a>'
+                f'<a href="/samples/hardware/">不锈钢五金</a>'
                 f'<a href="/samples/utensil/">不锈钢器具</a>'
                 f'</div></div>')
         else:
@@ -254,7 +254,7 @@ index_body = f'''
         </div>
       </a>
       <a class="pcard" href="/samples/zipper/">
-        <div class="pcard-media"><img src="{_img('zip-clasp.jpg')}" alt="拉链金牙特写" loading="lazy"></div>
+        <div class="pcard-media"><img src="{_img('zip-pcard-silver.jpg')}" alt="不锈钢拉链样品实拍" loading="lazy"></div>
         <div class="pcard-body">
           <h3>拉链</h3>
           <p>不锈钢拉链与铜拉链，#3/#5/#8 等规格，支持开口、闭口、双头拉链定制。</p>
@@ -538,7 +538,7 @@ samples_body = f'''
         <div class="pcard-body"><h3>不锈钢五金</h3><p>勾扣、D 扣、皮带扣、挂锁、拱桥拉手、鸡眼、脚钉、肩带扣等箱包五金样品。</p><div class="pcard-meta"><span>进入样品展示 →</span></div></div>
       </a>
       <a class="pcard" href="/samples/zipper/">
-        <div class="pcard-media"><img src="{_img('zip-clasp.jpg')}" alt="不锈钢拉链特写" loading="lazy"></div>
+        <div class="pcard-media"><img src="{_img('zip-pcard-silver.jpg')}" alt="不锈钢拉链样品实拍" loading="lazy"></div>
         <div class="pcard-body"><h3>拉链</h3><p>不锈钢拉链与铜拉链，#3 / #5 / #8 规格，开口、闭口、双头均可定制。</p><div class="pcard-meta"><span>进入样品展示 →</span></div></div>
       </a>
       <a class="pcard" href="/samples/utensil/">
