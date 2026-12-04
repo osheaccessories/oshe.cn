@@ -113,7 +113,8 @@ def page(fname, title, desc, body, cur, h1=None, sub=None, crumb=None, breadcrum
     </div>
     <div>
       <h4>联系方式</h4>
-      <a href="tel:18002758559">📱 180 0275 8559（微信同号）</a>
+      <a href="tel:19098091064">📱 19098091064</a>
+      <p>💬 微信：Oshe_sales</p>
       <a href="mailto:sales@osheaccessories.com">✉ sales@osheaccessories.com</a>
       <p>周一至周六 08:30–18:30</p>
     </div>
@@ -130,7 +131,8 @@ def page(fname, title, desc, body, cur, h1=None, sub=None, crumb=None, breadcrum
     <button class="float-btn" type="button" data-panel="fTel" aria-label="电话微信">📱</button>
     <div class="float-panel" id="fTel">
       <b>电话 / 微信</b>
-      <span class="fp-num">180 0275 8559（微信同号）</span>
+      <span class="fp-num">19098091064</span>
+      <span class="fp-num">微信：Oshe_sales</span>
     </div>
   </div>
   <div class="float-item">
@@ -191,8 +193,8 @@ def page(fname, title, desc, body, cur, h1=None, sub=None, crumb=None, breadcrum
 
 YEAR = 2025
 
-FORM = f'''<div class="form-ok" id="formOk" hidden><span><b>询价已提交，谢谢！</b>我们会在工作时间内 12 小时回复您。急事请直接拨打 180 0275 8559（微信同号）。</span></div>
-<div class="form-err" id="formErr" hidden><span><b>提交失败。</b>请重试，或直接加微信 / 拨打 180 0275 8559。</span></div>
+FORM = f'''<div class="form-ok" id="formOk" hidden><span><b>询价已提交，谢谢！</b>我们会在工作时间内 12 小时回复您。急事请直接拨打 19098091064 或加微信 Oshe_sales。</span></div>
+<div class="form-err" id="formErr" hidden><span><b>提交失败。</b>请重试，或拨打 19098091064 / 加微信 Oshe_sales。</span></div>
 <form action="https://api.web3forms.com/submit" method="POST">
   <input type="hidden" name="access_key" value="{KEY}">
   <input type="hidden" name="subject" value="内贸站询价 — {{SUBJ}}">
@@ -206,7 +208,7 @@ FORM = f'''<div class="form-ok" id="formOk" hidden><span><b>询价已提交，�
   <label>采购需求 <span class="req">*</span></label>
   <textarea name="message" rows="5" required placeholder="产品类型、规格尺寸、数量、有没有图纸或样品，都可以写在这里"></textarea>
   <button class="btn btn-accent" type="submit">提交询价</button>
-  <p class="form-note">提交后 12 小时内回复；急单请直接打电话或加微信（180 0275 8559）。</p>
+  <p class="form-note">提交后 12 小时内回复；急单请拨打 19098091064 或加微信 Oshe_sales。</p>
 </form>'''
 
 
@@ -607,7 +609,8 @@ hw_body = f'''
           <p>写清用途、数量、材质要求即可，工艺问题我们帮你判断。</p>
         </div>
         <ul style="font-size:14.5px;color:var(--ink-2);line-height:2.2">
-          <li>📱 电话 / 微信：<b>180 0275 8559</b>（微信同号，可直接发图）</li>
+          <li>📱 电话：<b>19098091064</b></li>
+          <li>💬 微信：<b>Oshe_sales</b>（可直接发图）</li>
           <li>✉ 邮箱：<b>sales@osheaccessories.com</b></li>
           <li>🏭 地址：东莞市长安镇厦边社区大板地一路10号8幢</li>
           <li>🕘 周一至周六 08:30–18:30</li>
@@ -697,7 +700,8 @@ zip_body = f'''<section class="section" id="zipper">
           <p>写清用途、数量、材质要求即可，工艺问题我们帮你判断。</p>
         </div>
         <ul style="font-size:14.5px;color:var(--ink-2);line-height:2.2">
-          <li>📱 电话 / 微信：<b>180 0275 8559</b>（微信同号，可直接发图）</li>
+          <li>📱 电话：<b>19098091064</b></li>
+          <li>💬 微信：<b>Oshe_sales</b>（可直接发图）</li>
           <li>✉ 邮箱：<b>sales@osheaccessories.com</b></li>
           <li>🏭 地址：东莞市长安镇厦边社区大板地一路10号8幢</li>
           <li>🕘 周一至周六 08:30–18:30</li>
@@ -819,7 +823,8 @@ ut_body = f'''<section class="section" id="utensil">
           <p>写清用途、数量、材质要求即可，工艺问题我们帮你判断。</p>
         </div>
         <ul style="font-size:14.5px;color:var(--ink-2);line-height:2.2">
-          <li>📱 电话 / 微信：<b>180 0275 8559</b>（微信同号，可直接发图）</li>
+          <li>📱 电话：<b>19098091064</b></li>
+          <li>💬 微信：<b>Oshe_sales</b>（可直接发图）</li>
           <li>✉ 邮箱：<b>sales@osheaccessories.com</b></li>
           <li>🏭 地址：东莞市长安镇厦边社区大板地一路10号8幢</li>
           <li>🕘 周一至周六 08:30–18:30</li>
@@ -1031,8 +1036,8 @@ contact_body = f'''
       <div class="cc">
         <div class="ic">📱</div>
         <b>电话 / 微信</b>
-        <p class="big">180 0275 8559</p>
-        <p>微信同号，加好友备注"询价"<br>周一至周六 08:30–18:30</p>
+        <p class="big">19098091064</p>
+        <p>微信号 Oshe_sales，加好友备注"询价"<br>周一至周六 08:30–18:30</p>
       </div>
       <div class="cc">
         <div class="ic">✉</div>
@@ -1069,7 +1074,7 @@ contact_body = f'''
   </div>
 </section>'''
 page("contact/index.html", "联系我们 — 电话/微信/邮箱 | 欧奢五金",
-     "联系欧奢五金：电话/微信 180 0275 8559，邮箱 sales@osheaccessories.com，地址东莞市长安镇厦边社区大板地一路10号8幢，在线询价当天回复。",
+     "联系欧奢五金：电话 19098091064、微信 Oshe_sales，邮箱 sales@osheaccessories.com，地址东莞市长安镇厦边社区大板地一路10号8幢，在线询价当天回复。",
      contact_body, "/contact/",
      h1="联系我们", sub="电话、微信、邮箱、在线表单，选您方便的方式。")
 
